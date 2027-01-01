@@ -1,74 +1,35 @@
-export const icons = [
-  {
-    id: '01d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832357/clear_sky_gr1utu.svg',
-  },
-  {
-    id: '01n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832351/night_fxcjbw.svg',
-  },
-  {
-    id: '02d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832352/few_clouds_w_sun_dligfx.svg',
-  },
-  {
-    id: '02n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832349/night_cloud_2_okcnek.svg',
-  },
-  {
-    id: '03d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832356/clouds_no_sun_ni9ity.svg',
-  },
-  {
-    id: '03n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832357/clouds_2_ml9ck9.svg',
-  },
-  {
-    id: '04d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832357/broken_clouds_kpddb9.svg',
-  },
-  {
-    id: '04n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832349/night_cloud_2_okcnek.svg',
-  },
-  {
-    id: '09d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832356/clouds_with_rain_ttcibp.svg',
-  },
-  {
-    id: '09n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832358/black_cloud_with_rain_v15csi.svg',
-  },
-  {
-    id: '10d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832349/rain_ecmk3p.svg',
-  },
-  {
-    id: '10n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832358/black_cloud_with_rain_v15csi.svg',
-  },
-  {
-    id: '11d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832344/thunder_storm_w_rain_t3cacv.svg',
-  },
-  {
-    id: '11n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832344/thunder_storm_black_cloud_zepeka.svg',
-  },
-  {
-    id: '13d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832346/snowflakes_ypmrie.svg',
-  },
-  {
-    id: '13n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/v1709832346/snowflakes_ypmrie.svg',
-  },
-  {
-    id: '50d',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/c_scale,w_100/v1709832351/mist_yrs2nz.svg',
-  },
-  {
-    id: '50n',
-    icon: 'https://res.cloudinary.com/dwzarisi4/image/upload/c_scale,w_100/v1709832351/mist_yrs2nz.svg',
-  },
-];
+import clear_sky from '../assets/icons/clear_sky.svg';
+import night from '../assets/icons/night.svg';
+import partly_cloudy from '../assets/partly-cloudy.svg';
+import night_cloud_2 from '../assets/icons/night_cloud_2.svg';
+import clouds_no_sun from '../assets/icons/clouds_no_sun.svg';
+import clouds_2 from '../assets/icons/clouds_2.svg';
+import broken_clouds from '../assets/icons/broken_clouds.svg';
+import clouds_with_rain from '../assets/icons/clouds_with_rain.svg';
+import black_cloud_with_rain from '../assets/icons/black_cloud_with_rain.svg';
+import rain from '../assets/icons/rain.svg';
+import thunder_storm_w_rain from '../assets/icons/thunder_storm_w_rain.svg';
+import thunder_storm_black_cloud from '../assets/icons/thunder_storm_black_cloud.svg';
+import snowflakes from '../assets/icons/snowflakes.svg';
+import mist from '../assets/icons/mist.svg';
+
+export const icons = {
+  '01d': clear_sky,
+  '01n': night,
+  '02d': partly_cloudy,
+  '02n': night_cloud_2,
+  '03d': clouds_no_sun,
+  '03n': clouds_2,
+  '04d': broken_clouds,
+  '04n': night_cloud_2,
+  '09d': clouds_with_rain,
+  '09n': black_cloud_with_rain,
+  '10d': rain,
+  '10n': black_cloud_with_rain,
+  '11d': thunder_storm_w_rain,
+  '11n': thunder_storm_black_cloud,
+  '13d': snowflakes,
+  '13n': snowflakes,
+  '50d': mist,
+  '50n': mist,
+};

@@ -2,18 +2,8 @@ import PropTypes from 'prop-types';
 import { icons } from './icons';
 
 export function GetWeatherIcon({ id }) {
-  const weatherIcon = icons.find((weatherIcon) => weatherIcon.id === id);
-  // console.log(weatherIcon.icon);
-  if (!weatherIcon) {
-    return null;
-  }
-
-  return (
-    <div>
-      <img src={weatherIcon.icon} alt="icon" />
-    </div>
-  );
+  const src = Object.hasOwn(icons, id) ? icons[id] : null;
+  return src ? <img src={src} alt="" /> : null;
 }
-GetWeatherIcon.propTypes = {
-  id: PropTypes.string,
-};
+
+GetWeatherIcon.propTypes = { id: PropTypes.string };

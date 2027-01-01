@@ -1,26 +1,29 @@
-import { FaSearchLocation } from 'react-icons/fa';
 import PropTypes from 'prop-types';
+import search from '../assets/search.svg';
+import arrow from '../assets/arrow.svg';
 
-export function SearchCard({ getData, handleChange }) {
-  // Component code here
+export function SearchCard({ onSearch, loading }) {
+  function submit(event) {
+    event.preventDefault();
+    const field = event.currentTarget.elements.city;
+    const query = field.value.trim();
+    if (!query) return field.focus();
+    if (!loading) onSearch(query);
+  }
+
   return (
-    <div className="card search-card">
-      <form onSubmit={getData}>
-        <input
-          type="text"
-          placeholder="Insert city name..."
-          name="city"
-          className="city-input"
-          onChange={handleChange}
-        />
-        <button className="search-btn" type="submit">
-          <FaSearchLocation />
-        </button>
-      </form>
-    </div>
+    <form role="search" onSubmit={submit}>
+      <img src={search} alt="" />
+      <input type="search" aria-label="Search for a city" name="city"
+        placeholder="Search for a city" required readOnly={loading} />
+      <button type="submit" aria-label="Search" disabled={loading}>
+        <span>Search</span><img src={arrow} alt="" />
+      </button>
+    </form>
   );
 }
+
 SearchCard.propTypes = {
-  getData: PropTypes.func.isRequired,
-  handleChange: PropTypes.func.isRequired,
+  onSearch: PropTypes.func.isRequired,
+  loading: PropTypes.bool.isRequired,
 };
