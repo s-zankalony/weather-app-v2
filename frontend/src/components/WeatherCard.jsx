@@ -1,110 +1,64 @@
-import { WiCelsius } from 'react-icons/wi';
 import { useState } from 'react';
+import axios from 'axios';
 import { SearchCard } from './SearchCard';
 import { GetWeatherIcon } from './GetWeatherIcon';
-import axios from 'axios';
+import pin from '../assets/pin.svg';
+import scene from '../assets/scene.svg';
 
-const WeatherCard = () => {
-  const [city, setCity] = useState('');
-  const [weatherData, setWeatherData] = useState({
-    temp: null,
-    condition: '',
-    iconId: '',
-    name: '',
-    country: '',
-    weatherIconSrc: '',
-    hasError: false,
-    message: '',
-    initial: true,
-  });
-  // console.log(weatherData);
+const api = axios.create({ baseURL: '/api/v1/weather' });
+const regions = Intl.DisplayNames && new Intl.DisplayNames('en', { type: 'region' });
 
-  const handleChange = (e) => {
-    setCity(e.target.value);
-  };
+function locationName({ name, sys }) {
+  const code = sys?.country;
+  const country = regions && /^[A-Z]{2}$/.test(code) ? regions.of(code) : code;
+  return [name, country].filter(Boolean).join(', ');
+}
 
-  const getWeatherData = async (e) => {
-    e.preventDefault();
-    const backendServer = '/api/v1/weather';
-    const searchParams = new URLSearchParams({ city: city }).toString();
+export default function WeatherCard() {
+  const [{ status, data, query }, setResult] = useState({ status: 'empty' });
+  const loading = status === 'loading';
+  const condition = data?.weather[0];
+  const cairo = data?.sys?.country === 'EG' && data.name === 'Cairo';
 
-    const customAxios = axios.create({
-      baseURL: backendServer,
-    });
-
+  async function search(city) {
+    setResult({ status: 'loading' });
     try {
-      const response = await customAxios.get(`/?${searchParams}`);
-      const data = await response.data;
-      // console.log(data);
-
-      setWeatherData({
-        temp: Math.round(data.main.temp),
-        condition: data.weather[0].description,
-        iconId: data.weather[0].icon,
-        name: data.name,
-        country: data.sys.country,
-        weatherIconSrc: `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`,
-        hasError: false,
-        initial: false,
-      });
-      console.log(weatherData);
-    } catch (error) {
-      if (error.response && error.response.status === 404) {
-        setWeatherData({
-          ...weatherData,
-          message: error.response.data.message,
-          hasError: true,
-          initial: false,
-        });
+      const { data } = await api.get('/?' + new URLSearchParams({ city }));
+      if (!data?.name || !Number.isFinite(data.main?.temp) || !data.weather?.[0]?.description) {
+        setResult({ status: 'error', query: city });
+        return;
       }
+      setResult({ status: 'success', data });
+    } catch (error) {
+      setResult({ status: error.response?.status === 404 ? 'missing' : 'error', query: city });
     }
-  };
-  if (weatherData.initial === true) {
-    return (
-      <>
-        <SearchCard handleChange={handleChange} getData={getWeatherData} />
-      </>
-    );
-  } else {
-    return (
-      <>
-        <SearchCard handleChange={handleChange} getData={getWeatherData} />
-
-        {weatherData.hasError ? (
-          <div id="error-card" className="card">
-            <h4 id="city-title">{weatherData.message}</h4>
-          </div>
-        ) : (
-          <div id="result-card" className="card">
-            <h4 id="city-title">
-              {weatherData.name}, {weatherData.country}
-            </h4>
-
-            <div className="weather-icon">
-              {
-                <GetWeatherIcon
-                  id={weatherData.iconId ?? weatherData.weatherIconSrc}
-                />
-              }
-              {/* ) ?? <img src={weatherData.weatherIconSrc} alt="weather icon" />} */}
-            </div>
-
-            <div>
-              <div className="temp">
-                <p>{weatherData.temp ?? 'Temp'}</p>
-                <span className="unit">
-                  <WiCelsius />
-                </span>
-              </div>
-              <p className="condition">
-                {weatherData.condition ? weatherData.condition : 'Condition'}
-              </p>
-            </div>
-          </div>
-        )}
-      </>
-    );
   }
-};
 
-export default WeatherCard;
+  return (
+    <>
+      <SearchCard onSearch={search} loading={loading} />
+      <img className={condition?.icon?.endsWith('n') ? 'art night' : 'art'}
+        src={cairo ? scene : scene + '#generic'} alt="" />
+      <article role="status" aria-atomic="true">
+        {status === 'empty' && <h2>How’s the weather?</h2>}
+        {loading && <h2>Checking the weather…</h2>}
+        {status === 'missing' && <>
+          <h2>City not found</h2>
+          <p>Check the spelling or try another city.</p>
+        </>}
+        {status === 'error' && <>
+          <h2>Weather unavailable</h2>
+          <button onClick={() => search(query)}>Retry</button>
+        </>}
+        {data && <>
+          <h2 className="city"><img src={pin} alt="" />{locationName(data)}</h2>
+          <div className="temp">{Math.round(data.main.temp)}<sup>°C</sup></div>
+          <div className="condition">
+            <GetWeatherIcon id={condition.icon} />
+            <span>{condition.description}</span>
+          </div>
+        </>}
+      </article>
+    </>
+  );
+}
